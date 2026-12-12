@@ -142,6 +142,13 @@ body.home main.wrap{max-width:none;padding:0}
 @media (min-aspect-ratio:1/1){.epic img{object-position:50% 6%}}
 body.home.scrolled header.bar{background:rgba(18,13,42,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 body.home .homebody{padding-top:8px}
+.resume{position:fixed;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top));width:min(560px,calc(100% - 24px));z-index:20;display:flex;gap:10px;align-items:center;
+  background:rgba(18,13,42,.96);border:1px solid var(--gold);border-radius:16px;padding:10px 12px 10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:calc(100% - 24px)}
+.resume span{flex:1;font-size:14px;line-height:1.35;color:var(--ink)}
+.resume .btn{min-height:40px;padding:8px 14px}
+.resume .x{color:var(--muted);font-size:20px;padding:0 4px}
+.install{display:none}
+.install.show{display:inline-flex}
 .tab .tick{position:absolute;top:3px;right:6px;font-size:11px;color:#3fae5a}
 .tab.on .tick{color:#1d5a2a}
 .quizbtn{background:linear-gradient(180deg,#3b2a6e,#2a1d55);border-color:rgba(242,177,52,.45)}
@@ -229,7 +236,7 @@ function home(){
       <h1>${LANG==="hi"?"श्रीमद्भगवद्गीता":"Bhagavad Gita"}</h1>
       <div class="${LANG==="hi"?"hi-sub":"sub"}">${LANG==="hi"?"एक दिव्य यात्रा":"A Divine Journey"}</div>
       <p class="quote">${LANG==="hi"?"“मैं काल हूँ, लोकों का नाश करने वाला” — अध्याय 11":"“I am Time, the mighty destroyer of worlds” — Chapter 11"}</p>
-      <div class="row"><a class="btn primary" href="#chapters" id="go">${t("start")}</a>${lastBtn}</div>
+      <div class="row"><a class="btn primary" href="#chapters" id="go">${t("start")}</a>${lastBtn}<button class="btn install" id="inst">${LANG==="hi"?"ऐप इंस्टॉल करें":"Install app"}</button></div>
     </div>
     <div class="scrollhint" aria-hidden="true">⌄</div>
     <button class="snd" id="snd" aria-pressed="false">${LANG==="hi"?"शंखनाद":"Shankhnaad"} <span id="sndst"></span></button>
@@ -407,7 +414,29 @@ addEventListener("pointerdown", e => {
   playConch();
 }, {once:false, capture:true});
 
+let deferredInstall = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; const b=$("#inst"); if(b) b.classList.add("show"); });
+addEventListener("appinstalled", () => { deferredInstall = null; const b=$("#inst"); if(b) b.classList.remove("show"); });
+let resumeShown = false;
+function showResume(){
+  if (resumeShown) return; resumeShown = true;
+  const last = store.get("last"); if (!last) return;
+  const [n,i] = last.split(":").map(Number); const c=G.chapters[n-1], v=c&&c.verses[i]; if(!v) return;
+  if (n===1 && i===0) return;
+  const el = document.createElement("div"); el.className="resume";
+  el.innerHTML = `<span>${LANG==="hi"?"जहाँ छोड़ा था, वहीं से पढ़ें":"Pick up where you left off"} · <b>${label(c,v)}</b></span>
+    <a class="btn primary" href="#/v/${n}/${i}">${t("cont")}</a><button class="x" aria-label="Close">×</button>`;
+  document.body.appendChild(el);
+  el.querySelector("a").onclick = () => el.remove();
+  el.querySelector(".x").onclick = () => el.remove();
+  setTimeout(()=>{ if(el.isConnected) el.remove(); }, 15000);
+}
+
 function wireHome(){
+  showResume();
+  const ib = $("#inst");
+  if (deferredInstall) ib.classList.add("show");
+  ib.onclick = async () => { if(!deferredInstall) return; deferredInstall.prompt(); try{ await deferredInstall.userChoice; }catch(e){} deferredInstall=null; ib.classList.remove("show"); };
   sndUI();
   $("#snd").onclick = () => {
     if (!conch.paused) { conch.pause(); store.set("sound","off"); sndUI(); return; }
