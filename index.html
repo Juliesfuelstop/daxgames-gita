@@ -97,6 +97,72 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 0 calc
 .jump{display:flex;gap:8px;margin-top:12px}
 .jump select{flex:1;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--night2);color:var(--ink);padding:0 12px;font:inherit}
 @media (max-width:520px){.chead{grid-template-columns:88px 1fr}.chead img{width:88px;height:88px}}
+/* cinematic home */
+body.home header.bar{position:fixed;left:0;right:0;background:linear-gradient(180deg,rgba(8,5,20,.7),rgba(8,5,20,0));border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.home main.wrap{max-width:none;padding:0}
+.epic{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#05030d;display:flex;align-items:flex-end;justify-content:center;text-align:center}
+.epic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform-origin:50% 25%;animation:epicZoom 26s ease-out both}
+@keyframes epicZoom{from{transform:scale(1.14);filter:brightness(.55) saturate(1.1)}to{transform:scale(1);filter:brightness(1) saturate(1.15)}}
+.epic .vig{position:absolute;inset:0;background:radial-gradient(120% 75% at 50% 30%,rgba(5,3,13,0) 40%,rgba(5,3,13,.75) 100%),linear-gradient(180deg,rgba(5,3,13,0) 50%,rgba(5,3,13,.96) 100%)}
+.epic .rays{position:absolute;inset:-20%;background:conic-gradient(from 0deg at 50% 32%,rgba(255,214,120,.0),rgba(255,214,120,.12),rgba(255,214,120,0) 8%,rgba(255,214,120,.1) 16%,rgba(255,214,120,0) 24%);mix-blend-mode:screen;animation:spin 90s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.epic .cap{position:relative;z-index:2;padding:0 20px calc(46px + env(safe-area-inset-bottom));max-width:900px;animation:rise 2.2s .6s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.epic .om{font-family:var(--deva);color:var(--gold);font-size:22px;letter-spacing:.2em;opacity:.9}
+.epic h1{font-family:var(--title);font-size:clamp(38px,9vw,92px);line-height:1;margin:8px 0 0;color:#ffe2a0;letter-spacing:.04em;
+  text-shadow:0 0 30px rgba(255,190,80,.55),0 4px 30px rgba(0,0,0,.85);background:linear-gradient(180deg,#fff4d0 10%,#f2b134 60%,#c47a12);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.epic .sub{font-family:var(--title);color:var(--ink);letter-spacing:.32em;font-size:clamp(12px,2.6vw,18px);margin-top:10px;text-transform:uppercase}
+.epic .hi-sub{font-family:var(--deva);font-size:clamp(17px,3.6vw,24px);margin-top:10px;color:var(--ink)}
+.epic .quote{font-style:italic;color:var(--muted);margin:16px auto 0;max-width:560px;font-size:15px;line-height:1.6}
+.epic .row{justify-content:center;margin-top:20px}
+.scrollhint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);color:var(--gold);font-size:22px;z-index:2;animation:bob 2s ease-in-out infinite;opacity:.8}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+.homebody{max-width:900px;margin:0 auto;padding:0 18px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 -18px;padding-inline:18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;scroll-snap-align:start;min-width:62px;height:62px;border-radius:16px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-family:var(--title);color:var(--gold);font-size:20px;position:relative;overflow:hidden}
+.tab small{display:block;font-family:var(--serif);font-size:10px;color:var(--muted);letter-spacing:.06em;margin-top:-2px}
+.tab.on{background:linear-gradient(180deg,#f7c552,#e39a1c);color:#2a1a05;border-color:transparent;box-shadow:0 6px 20px rgba(242,177,52,.35)}
+.tab.on small{color:#4a320a}
+.panel{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
+.panel .ban{position:relative;aspect-ratio:21/9;background:#000}
+.panel .ban img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.panel .ban .t{position:absolute;inset:auto 0 0 0;padding:40px 16px 12px;background:linear-gradient(180deg,rgba(18,13,42,0),rgba(18,13,42,.95))}
+.panel .ban .n{font-family:var(--title);color:var(--gold);letter-spacing:.14em;font-size:12px}
+.panel .ban h3{margin:2px 0 0;font-size:clamp(19px,4vw,26px);font-weight:400}
+.panel .ban .sa{color:var(--muted);font-size:13px}
+.slokas{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;padding:14px}
+.slokas a{height:50px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--title);font-size:15px;color:var(--ink);background:rgba(255,255,255,.03)}
+.slokas a:hover,.slokas a:focus-visible{background:var(--gold);color:#2a1a05;outline:none}
+.slokas a.q{grid-column:span 2;font-family:var(--serif);font-size:12px;color:var(--gold)}
+.panel .more{display:flex;gap:10px;padding:0 14px 14px}
+.panel .more .btn{flex:1;justify-content:center}
+.snd{position:absolute;z-index:3;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));padding:9px 14px;border-radius:999px;border:1px solid rgba(242,177,52,.5);background:rgba(8,5,20,.55);color:var(--gold);font-size:13px;min-height:40px;backdrop-filter:blur(6px)}
+.snd.on{background:var(--gold);color:#2a1a05}
+@media (min-aspect-ratio:1/1){.epic img{object-position:50% 6%}}
+body.home.scrolled header.bar{background:rgba(18,13,42,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body.home .homebody{padding-top:8px}
+.tab .tick{position:absolute;top:3px;right:6px;font-size:11px;color:#3fae5a}
+.tab.on .tick{color:#1d5a2a}
+.quizbtn{background:linear-gradient(180deg,#3b2a6e,#2a1d55);border-color:rgba(242,177,52,.45)}
+.qz{margin:18px 0 30px}
+.qz .head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin-bottom:10px}
+.qz .bar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:16px}
+.qz .bar i{display:block;height:100%;background:linear-gradient(90deg,#f7c552,#e8671c)}
+.qz h2{font-size:clamp(19px,4.4vw,24px);font-weight:400;line-height:1.4;margin:0 0 14px}
+.hi .qz h2,.hi .qz .opt,.hi .qz .why{font-family:var(--deva)}
+.qz .opt{display:block;width:100%;text-align:left;padding:14px 16px;margin:0 0 10px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:16px;min-height:52px;line-height:1.4}
+.qz .opt:hover{border-color:var(--gold)}
+.qz .opt.ok{background:rgba(63,174,90,.18);border-color:#3fae5a}
+.qz .opt.bad{background:rgba(220,70,60,.16);border-color:#dc463c}
+.qz .opt:disabled{cursor:default}
+.qz .why{border-left:3px solid var(--gold);padding:10px 14px;margin:6px 0 14px;background:rgba(242,177,52,.07);border-radius:0 12px 12px 0;line-height:1.6}
+.qz .why b{color:var(--gold)}
+.qz .why a{color:var(--gold);text-decoration:underline}
+.qz .score{text-align:center;padding:20px 0}
+.qz .score .big{font-family:var(--title);font-size:64px;color:var(--gold);line-height:1}
+.qz .score p{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.epic img,.epic .rays,.epic .cap,.scrollhint{animation:none}}
 </style>
 </head>
 <body>
@@ -144,7 +210,7 @@ function setLang(l){
   route();
 }
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
-$("#back").onclick = () => { const p = location.hash.split("/"); location.hash = p[1]==="v" ? `#/c/${p[2]}` : "#/"; };
+$("#back").onclick = () => { const p = location.hash.split("/"); location.hash = (p[1]==="v"||p[1]==="q") ? `#/c/${p[2]}` : "#/"; };
 
 function home(){
   const last = store.get("last");
@@ -153,20 +219,43 @@ function home(){
   const [vc,vv,vi] = all[(day*37) % all.length];
   const lastBtn = last ? (()=>{ const [c,i]=last.split(":").map(Number); const ch=G.chapters[c-1]; const v=ch&&ch.verses[i];
       return v ? `<a class="btn" href="#/v/${c}/${i}">${t("cont")} · ${label(ch,v)}</a>` : ""; })() : "";
+  const sel = Math.min(18, Math.max(1, +(store.get("tab")||1)));
   return `
-  <section class="hero"><img src="img/all-02.webp" alt="Krishna and Arjuna on the chariot at Kurukshetra"><div class="shade"></div>
-    <div class="txt"><h1>${t("title")}</h1><p>${t("tagline")}</p></div></section>
-  <div class="row"><a class="btn primary" href="#/v/1/0">${t("start")}</a>${lastBtn}</div>
+  <section class="epic">
+    <img src="img/hero-vishvarupa.webp" srcset="img/hero-vishvarupa-720.webp 720w, img/hero-vishvarupa.webp 1254w" sizes="100vw" alt="Lord Krishna's Vishvarupa, the universal form, above the chariot at Kurukshetra" fetchpriority="high">
+    <div class="rays"></div><div class="vig"></div>
+    <div class="cap">
+      <div class="om">ॐ</div>
+      <h1>${LANG==="hi"?"श्रीमद्भगवद्गीता":"Bhagavad Gita"}</h1>
+      <div class="${LANG==="hi"?"hi-sub":"sub"}">${LANG==="hi"?"एक दिव्य यात्रा":"A Divine Journey"}</div>
+      <p class="quote">${LANG==="hi"?"“मैं काल हूँ, लोकों का नाश करने वाला” — अध्याय 11":"“I am Time, the mighty destroyer of worlds” — Chapter 11"}</p>
+      <div class="row"><a class="btn primary" href="#chapters" id="go">${t("start")}</a>${lastBtn}</div>
+    </div>
+    <div class="scrollhint" aria-hidden="true">⌄</div>
+    <button class="snd" id="snd" aria-pressed="false">${LANG==="hi"?"शंखनाद":"Shankhnaad"} <span id="sndst"></span></button>
+  </section>
+  <div class="homebody">
+  <h2 class="sec" id="chapters">${t("chapters")}</h2>
+  <div class="tabs" role="tablist" aria-label="${t("chapters")}">${G.chapters.map(c=>`
+    <button class="tab${c.n===sel?" on":""}" role="tab" aria-selected="${c.n===sel}" data-ch="${c.n}">${passed(c.n)?'<span class="tick">✓</span>':''}${c.n}<small>${c.verses.filter(v=>v.num!=null).length}</small></button>`).join("")}</div>
+  <div id="panel">${panel(sel)}</div>
   <h2 class="sec">${t("votd")}</h2>
   <a class="votd" href="#/v/${vc.n}/${vi}">
     <div class="ref">${vname(vc,vv)}</div>
     <div class="sk">${vv.lines.map(esc).join("<br>")}</div>
     <div class="m">${esc(LANG==="hi"?vv.hi_m:vv.en_m)}</div></a>
-  <h2 class="sec">${t("chapters")}</h2>
-  <div class="grid">${G.chapters.map(c=>`
-    <a class="ch" href="#/c/${c.n}"><img loading="lazy" src="img/${c.verses[Math.floor(c.verses.length/2)].scene}.webp" alt="">
-      <div><div class="n">${t("chapter").toUpperCase()} ${c.n}</div><div class="t">${esc(chTitle(c))}</div>
-      <div class="s">${esc(chSub(c))} · ${c.verses.filter(v=>v.num!=null).length} ${t("verses")}</div></div></a>`).join("")}</div>`;
+  </div>`;
+}
+
+function panel(n){
+  const c = G.chapters[n-1];
+  return `<div class="panel" role="tabpanel">
+    <a class="ban" href="#/c/${c.n}"><img src="img/${c.verses[Math.floor(c.verses.length/2)].scene}.webp" alt="">
+      <div class="t"><div class="n">${t("chapter").toUpperCase()} ${c.n}</div><h3>${esc(chTitle(c))}</h3><div class="sa">${esc(chSub(c))} · ${c.verses.filter(v=>v.num!=null).length} ${t("verses")}</div></div></a>
+    <div class="slokas">${c.verses.map((v,i)=>`<a href="#/v/${c.n}/${i}" class="${v.num==null?"q":""}" aria-label="${esc(vname(c,v))}">${v.num==null?esc(t("q")):v.num}</a>`).join("")}</div>
+    <div class="more"><a class="btn primary" href="#/v/${c.n}/0">${LANG==="hi"?"अध्याय पढ़ें":"Read chapter"}</a><a class="btn" href="#/c/${c.n}">${LANG==="hi"?"सभी श्लोक":"All verses"}</a></div>
+    <div class="more"><a class="btn quizbtn" href="#/q/${c.n}">${quizLabel(c.n)}</a></div>
+  </div>`;
 }
 
 function chapter(n){
@@ -176,7 +265,8 @@ function chapter(n){
     <div><div class="n">${t("chapter").toUpperCase()} ${c.n}</div><h1>${esc(chTitle(c))}</h1><div class="sa">${esc(chSub(c))}</div></div></section>
   <ul class="vlist">${c.verses.map((v,i)=>`
     <li><a href="#/v/${c.n}/${i}"><span class="num">${label(c,v)}</span>
-      <div><div class="l">${esc(v.lines[0])}</div><div class="p">${esc(LANG==="hi"?v.hi_m:v.en_m)}</div></div></a></li>`).join("")}</ul>`;
+      <div><div class="l">${esc(v.lines[0])}</div><div class="p">${esc(LANG==="hi"?v.hi_m:v.en_m)}</div></div></a></li>`).join("")}</ul>
+  <div class="row" style="margin-bottom:24px"><a class="btn quizbtn" href="#/q/${c.n}">${quizLabel(c.n)}</a></div>`;
 }
 
 function verse(n,i){
@@ -207,6 +297,62 @@ function verse(n,i){
   <div class="jump"><select id="jump" aria-label="${t("jump")}"><option>${t("jump")}</option>${c.verses.map((x,j)=>`<option value="${j}" ${j===i?"selected":""}>${label(c,x)}</option>`).join("")}</select></div>`;
 }
 
+let Q = null, QS = null;
+const best = n => +(store.get("quiz"+n) || -1);
+const passed = n => best(n) >= 4;
+function quizLabel(n){
+  const b = best(n);
+  const base = LANG==="hi" ? "ज्ञान परीक्षा · 5 प्रश्न" : "Test your knowledge · 5 questions";
+  return b < 0 ? base : base + (LANG==="hi" ? ` · सर्वश्रेष्ठ ${b}/5` : ` · best ${b}/5`);
+}
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function verseIndex(n, num){ const c=G.chapters[n-1]; return Math.max(0, c.verses.findIndex(v=>v.num===num)); }
+function quizStart(n){
+  QS = { n, i:0, score:0, items: Q[n].map(q => ({ q, order: shuffle([0,1,2,3]) })) };
+}
+function quiz(n){
+  const c = G.chapters[n-1]; if(!c || !Q || !Q[n]) return chapter(n);
+  if (!QS || QS.n !== n) quizStart(n);
+  const hi = LANG==="hi";
+  if (QS.i >= QS.items.length) {
+    const s = QS.score, prev = best(n);
+    if (s > prev) store.set("quiz"+n, s);
+    const msg = s===5 ? (hi?"अद्भुत! आपने यह अध्याय भली-भाँति समझ लिया है।":"Wonderful! You have understood this chapter well.")
+      : s>=4 ? (hi?"बहुत अच्छा! अध्याय पूर्ण होने का चिह्न मिल गया।":"Very good! The chapter tab now shows a tick.")
+      : s>=2 ? (hi?"अच्छा प्रयास। अध्याय फिर से पढ़कर दोबारा प्रयास करें।":"Good effort. Read the chapter again and try once more.")
+      : (hi?"कोई बात नहीं। श्लोकों को धीरे-धीरे फिर पढ़ें।":"No worries. Read the shlokas again slowly and retry.");
+    const next = n<18 ? `<a class="btn" href="#/q/${n+1}">${hi?"अगले अध्याय की परीक्षा ›":"Next chapter quiz ›"}</a>` : "";
+    return `<section class="qz"><div class="vref">${(hi?"अध्याय ":"CHAPTER ")+n} · ${esc(chTitle(c)).toUpperCase()}</div>
+      <div class="score"><div class="big">${s}/5</div><p>${msg}</p></div>
+      <div class="row" style="justify-content:center"><button class="btn primary" id="retry">${hi?"फिर से प्रयास करें":"Try again"}</button>
+      <a class="btn" href="#/c/${n}">${hi?"अध्याय पढ़ें":"Read the chapter"}</a>${next}</div></section>`;
+  }
+  const it = QS.items[QS.i], L = it.q[LANG];
+  return `<section class="qz">
+    <div class="vref">${(hi?"अध्याय ":"CHAPTER ")+n} · ${hi?"ज्ञान परीक्षा":"KNOWLEDGE TEST"}</div>
+    <div class="head"><span>${hi?"प्रश्न":"Question"} ${QS.i+1} / 5</span><span>${hi?"अंक":"Score"} ${QS.score}</span></div>
+    <div class="bar"><i style="width:${QS.i*20}%"></i></div>
+    <h2>${esc(L.q)}</h2>
+    <div id="opts">${it.order.map(k=>`<button class="opt" data-k="${k}">${esc(L.o[k])}</button>`).join("")}</div>
+    <div id="why"></div>
+  </section>`;
+}
+function wireQuiz(n){
+  const r = $("#retry"); if (r) { r.onclick = () => { quizStart(n); route(); }; return; }
+  const it = QS.items[QS.i], L = it.q[LANG], hi = LANG==="hi";
+  document.querySelectorAll(".qz .opt").forEach(b => b.onclick = () => {
+    const k = +b.dataset.k, right = k === 0;
+    if (right) QS.score++;
+    document.querySelectorAll(".qz .opt").forEach(x => { x.disabled = true; if (+x.dataset.k===0) x.classList.add("ok"); });
+    if (!right) b.classList.add("bad");
+    const vi = verseIndex(n, it.q.ref);
+    $("#why").innerHTML = `<div class="why"><b>${right ? (hi?"सही!":"Correct!") : (hi?"सही उत्तर: ":"Correct answer: ")+esc(L.o[0])}</b><br>${esc(L.x)}<br>
+      <a href="#/v/${n}/${vi}">${hi?"श्लोक पढ़ें":"Read shloka"} ${n}.${it.q.ref}</a></div>
+      <button class="btn primary" id="nextq">${QS.i===4 ? (hi?"परिणाम देखें":"See result") : (hi?"अगला प्रश्न ›":"Next question ›")}</button>`;
+    $("#nextq").onclick = () => { QS.i++; route(); };
+  });
+}
+
 function shareText(c,v){
   return `${vname(c,v)}\n\n${v.lines.join("\n")}\n\n${LANG==="hi"?v.hi_m:v.en_m}\n\n— Bhagavad Gita · A Divine Journey\n${APP_LINK}#/v/${c.n}/${c.verses.indexOf(v)}`;
 }
@@ -215,11 +361,17 @@ function route(){
   if(!G) return;
   const p = location.hash.replace(/^#\/?/,"").split("/");
   let html, title = t("title"), back = true;
+  if (p[0]!=="q") QS = null;
   if (p[0]==="c") { const c=G.chapters[+p[1]-1]; html = chapter(+p[1]); if(c) title = `${t("chapter")} ${c.n} · ${chTitle(c)}`; }
   else if (p[0]==="v") { html = verse(+p[1], +p[2]); title = `${t("chapter")} ${p[1]}`; }
+  else if (p[0]==="q") { if (QS && QS.n !== +p[1]) QS = null; html = quiz(+p[1]); title = LANG==="hi" ? `अध्याय ${p[1]} · परीक्षा` : `Chapter ${p[1]} · Quiz`; }
   else { html = home(); back = false; }
+  const isHome = !back;
+  document.body.classList.toggle("home", isHome);
   $("#app").innerHTML = html + `<footer>© JAEC · DAXGames · ${LANG==="hi"?"निःशुल्क, बिना साइन-अप":"Free · no sign-up"}</footer>`;
-  $("#ttl").textContent = title; $("#back").hidden = !back;
+  $("#ttl").textContent = isHome ? "" : title; $("#back").hidden = !back;
+  if (isHome) wireHome();
+  if (p[0]==="q") wireQuiz(+p[1]);
   document.title = (back ? title + " – " : "") + "Bhagavad Gita – A Divine Journey";
   window.scrollTo(0,0);
   if (p[0]==="v") {
@@ -230,6 +382,46 @@ function route(){
     if (navigator.share) sb.onclick = () => navigator.share({ text: txt }).catch(()=>{}); else sb.remove();
     $("#jump").onchange = e => { if(e.target.value!=="") location.hash = `#/v/${p[1]}/${e.target.value}`; };
   }
+}
+
+addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > innerHeight*0.6), {passive:true});
+
+// conch (shankhnaad): browsers allow sound only after a tap, so it sounds on the first tap of the visit
+const conch = new Audio("audio/shankhnaad.mp3"); conch.preload = "auto"; conch.volume = 0.9;
+let conchDone = false;
+const soundOn = () => store.get("sound") !== "off";
+function playConch(){
+  if (!soundOn()) return;
+  try { conch.currentTime = 0; const p = conch.play(); if (p) p.catch(()=>{}); } catch(e){}
+  conchDone = true; sndUI();
+}
+function sndUI(){
+  const b = $("#snd"); if(!b) return;
+  const playing = !conch.paused && !conch.ended;
+  b.classList.toggle("on", playing); b.setAttribute("aria-pressed", String(playing));
+  $("#sndst").textContent = playing ? "■" : (soundOn() ? "▶" : (LANG==="hi"?"बंद":"off"));
+}
+conch.addEventListener("ended", sndUI); conch.addEventListener("pause", sndUI); conch.addEventListener("play", sndUI);
+addEventListener("pointerdown", e => {
+  if (conchDone || !document.body.classList.contains("home") || e.target.closest("#snd,.lang")) return;
+  playConch();
+}, {once:false, capture:true});
+
+function wireHome(){
+  sndUI();
+  $("#snd").onclick = () => {
+    if (!conch.paused) { conch.pause(); store.set("sound","off"); sndUI(); return; }
+    store.set("sound","on"); playConch();
+  };
+  $("#go").onclick = e => { e.preventDefault(); $("#chapters").scrollIntoView({behavior:"smooth"}); };
+  document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+    const n = +b.dataset.ch; store.set("tab", n);
+    document.querySelectorAll(".tab").forEach(x => { const on = x===b; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); });
+    $("#panel").innerHTML = panel(n);
+    b.scrollIntoView({behavior:"smooth", inline:"center", block:"nearest"});
+  });
+  const on = $(".tab.on"); if (on) on.scrollIntoView({inline:"center", block:"nearest"});
+  window.scrollTo(0,0);
 }
 
 // swipe between verses
@@ -249,7 +441,8 @@ addEventListener("keydown", e=>{
 });
 addEventListener("hashchange", route);
 
-fetch("gita.json").then(r=>r.json()).then(d=>{ G=d; setLang(LANG); });
+Promise.all([fetch("gita.json").then(r=>r.json()), fetch("quiz.json").then(r=>r.json()).catch(()=>null)])
+  .then(([d,q])=>{ G=d; Q=q; setLang(LANG); });
 if ("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
