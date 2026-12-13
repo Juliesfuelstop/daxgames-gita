@@ -1,8 +1,15 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "app.daxone.gita",
-        "sha256_cert_fingerprints": ["E3:05:FF:7F:6E:95:4C:84:B9:15:4A:D8:ED:B7:C8:F3:BA:C5:48:15:B5:9A:72:E7:87:59:D9:19:F8:FD:32:24"]
-      }
-    }]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.daxone.gita",
+      "sha256_cert_fingerprints": [
+        "4B:4B:48:96:57:36:9A:56:FF:9B:E7:50:2F:81:D5:29:BF:D4:D2:03:B0:DC:02:C5:C6:D2:29:5C:12:B6:97:C5",
+        "E3:05:FF:7F:6E:95:4C:84:B9:15:4A:D8:ED:B7:C8:F3:BA:C5:48:15:B5:9A:72:E7:87:59:D9:19:F8:FD:32:24"
+      ]
+    }
+  }
+]
