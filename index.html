@@ -89,7 +89,7 @@ h2.sec{font-family:var(--title);font-size:16px;letter-spacing:.12em;color:var(--
 .pager{display:flex;gap:10px;margin:18px 0 34px}
 .pager .btn{flex:1;justify-content:center}
 .pager .btn[aria-disabled=true]{opacity:.35;pointer-events:none}
-.tools{display:flex;gap:8px;justify-content:center;margin:6px 0 0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 0}
 .tools .btn{padding:9px 14px;min-height:40px;font-size:14px}
 footer{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 0 calc(26px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:20px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--gold);color:#2a1a05;padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none}
@@ -194,10 +194,10 @@ LANG = store.get("lang") || ((navigator.language||"").startsWith("hi") ? "hi" : 
 const T = {
   en:{title:"Bhagavad Gita", tagline:"A Divine Journey · all 700 verses, explained", start:"Begin Chapter 1", cont:"Continue", votd:"Verse of the day",
       chapters:"The 18 Chapters", chapter:"Chapter", verses:"verses", verse:"Verse", meaning:"Meaning", explain:"Explanation", prev:"‹ Previous", next:"Next ›",
-      share:"Share", copy:"Copy", copied:"Copied", q:"Arjuna's question", jump:"Go to verse…", watch:"Watch", nextch:"Next chapter ›"},
+      share:"Share", copy:"Copy", copied:"Copied", q:"Arjuna's question", jump:"Go to verse…", watch:"Watch", nextch:"Next chapter ›", listen:"▶ Listen", pause:"❚❚ Pause", playall:"▶ Play chapter"},
   hi:{title:"श्रीमद् भगवद् गीता", tagline:"एक दिव्य यात्रा · सभी 700 श्लोक, व्याख्या सहित", start:"अध्याय 1 आरम्भ करें", cont:"जारी रखें", votd:"आज का श्लोक",
       chapters:"18 अध्याय", chapter:"अध्याय", verses:"श्लोक", verse:"श्लोक", meaning:"अर्थ", explain:"व्याख्या", prev:"‹ पिछला", next:"अगला ›",
-      share:"साझा करें", copy:"कॉपी", copied:"कॉपी हो गया", q:"अर्जुन का प्रश्न", jump:"श्लोक पर जाएँ…", watch:"देखें", nextch:"अगला अध्याय ›"}
+      share:"साझा करें", copy:"कॉपी", copied:"कॉपी हो गया", q:"अर्जुन का प्रश्न", jump:"श्लोक पर जाएँ…", watch:"देखें", nextch:"अगला अध्याय ›", listen:"▶ सुनें", pause:"❚❚ रोकें", playall:"▶ पूरा अध्याय सुनें"}
 };
 const t = k => T[LANG][k];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -296,7 +296,7 @@ function verse(n,i){
   ${v.speaker ? `<div class="spk">${esc(v.speaker)}${v.speaker_iast?`<small>${esc(v.speaker_iast)}</small>`:""}</div>` : ""}
   ${sk}
   <div class="iast">${v.iast.map(esc).join("<br>")}</div>
-  <div class="tools"><button class="btn" id="share">${t("share")}</button><button class="btn" id="copy">${t("copy")}</button></div>
+  <div class="tools"><button class="btn primary" id="listen">${t("listen")}</button><button class="btn" id="playall">${t("playall")}</button><button class="btn" id="share">${t("share")}</button><button class="btn" id="copy">${t("copy")}</button></div>
   <div class="box"><h3>${t("meaning").toUpperCase()}</h3><p>${esc(LANG==="hi"?v.hi_m:v.en_m)}</p></div>
   <div class="box"><h3>${t("explain").toUpperCase()}</h3><p>${esc(LANG==="hi"?v.hi_x:v.en_x)}</p></div>
   <div class="pager"><a class="btn" href="${prev||"#"}" aria-disabled="${!prev}">${t("prev")}</a>
@@ -387,9 +387,43 @@ function route(){
     $("#copy").onclick = async () => { try { await navigator.clipboard.writeText(txt); toast(t("copied")); } catch(e){} };
     const sb = $("#share");
     if (navigator.share) sb.onclick = () => navigator.share({ text: txt }).catch(()=>{}); else sb.remove();
+    wireListen(c, v, +p[1], +p[2]);
     $("#jump").onchange = e => { if(e.target.value!=="") location.hash = `#/v/${p[1]}/${e.target.value}`; };
   }
 }
+
+// verse narration (meaning) — one shared player so "Play chapter" can continue verse to verse
+const VO = new Audio(); VO.preload = "none";
+let VO_KEY = "", VO_ALL = false;
+function voKey(n, v){ return `vo/${LANG}/${n}_${v.v}.m4a`; }
+function listenUI(){
+  const playing = !VO.paused && !VO.ended, b = $("#listen"), a = $("#playall");
+  if (b) b.textContent = playing && !VO_ALL && VO_KEY === b.dataset.k ? t("pause") : t("listen");
+  if (a) a.textContent = playing && VO_ALL ? t("pause") : t("playall");
+}
+function voPlay(key){
+  try { conch.pause(); } catch(e){} conchDone = true;
+  if (VO_KEY !== key) { VO.src = key; VO_KEY = key; }
+  const pr = VO.play(); if (pr) pr.catch(()=>{ VO_ALL = false; listenUI(); });
+}
+function wireListen(c, v, n, i){
+  const b = $("#listen"), a = $("#playall"); if (!b) return;
+  const key = voKey(n, v); b.dataset.k = key;
+  if (VO_ALL && VO_KEY !== key) voPlay(key);            // continuing "Play chapter" onto this verse
+  else if (VO_KEY !== key && !VO.paused) { VO.pause(); VO_ALL = false; }
+  b.onclick = () => { if (!VO.paused && VO_KEY === key && !VO_ALL) VO.pause(); else { VO_ALL = false; voPlay(key); } listenUI(); };
+  a.onclick = () => { if (!VO.paused && VO_ALL) { VO.pause(); VO_ALL = false; } else { VO_ALL = true; voPlay(key); } listenUI(); };
+  listenUI();
+}
+VO.addEventListener("play", listenUI); VO.addEventListener("pause", listenUI);
+VO.addEventListener("ended", () => {
+  if (VO_ALL) {
+    const p = location.hash.replace(/^#\/?/,"").split("/"), n = +p[1], i = +p[2], c = G.chapters[n-1];
+    if (p[0]==="v" && c && i < c.verses.length-1) { location.hash = `#/v/${n}/${i+1}`; return; }
+    VO_ALL = false;
+  }
+  listenUI();
+});
 
 addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > innerHeight*0.6), {passive:true});
 
