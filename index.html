@@ -375,7 +375,7 @@ function route(){
   else { html = home(); back = false; }
   const isHome = !back;
   document.body.classList.toggle("home", isHome);
-  $("#app").innerHTML = html + `<footer>© JAEC · DAXGames · ${LANG==="hi"?"निःशुल्क, बिना साइन-अप":"Free · no sign-up"} · <a href="/privacy.html" style="color:inherit">${LANG==="hi"?"गोपनीयता":"Privacy"}</a></footer>`;
+  $("#app").innerHTML = html + `<footer>© 2026 JAEC · DAXGames · ${LANG==="hi"?"संस्कृत श्लोक सार्वजनिक धरोहर · अनुवाद व मीडिया मौलिक":"Sanskrit verses public domain · translations &amp; media original"}<br><a href="/about.html" style="color:inherit">${LANG==="hi"?"कॉपीराइट":"About &amp; copyright"}</a> · <a href="/privacy.html" style="color:inherit">${LANG==="hi"?"गोपनीयता":"Privacy"}</a></footer>`;
   $("#ttl").textContent = isHome ? "" : title; $("#back").hidden = !back;
   if (isHome) wireHome();
   if (p[0]==="q") wireQuiz(+p[1]);
