@@ -172,7 +172,7 @@ body.home .homebody{padding-top:8px}
 @media (prefers-reduced-motion:reduce){.epic img,.epic .rays,.epic .cap,.scrollhint{animation:none}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7794689211438242" crossorigin="anonymous"></script>
-<style>.adslot{max-width:900px;margin:28px auto 8px;padding:0 12px;text-align:center}.adslot small{display:block;opacity:.45;font-size:11px;letter-spacing:.08em;margin-bottom:4px}</style>
+<style>.adslot{max-width:900px;margin:28px auto 8px;padding:0 12px;text-align:center}.vlist li.adli{list-style:none;padding:0;border:0}.adslot small{display:block;opacity:.45;font-size:11px;letter-spacing:.08em;margin-bottom:4px}</style>
 </head>
 <body>
 <header class="bar"><div class="wrap">
@@ -221,6 +221,24 @@ function setLang(l){
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 $("#back").onclick = () => { const p = location.hash.split("/"); location.hash = (p[1]==="v"||p[1]==="q") ? `#/c/${p[2]}` : "#/"; };
 
+// ---- AdSense: at most two ads per page, never inside a verse, none on single-verse pages ----
+const ADC = "ca-pub-7794689211438242";
+function adUnit(kind){
+  const lbl = `<small>${LANG==="hi"?"विज्ञापन":"ADVERTISEMENT"}</small>`;
+  const u = {
+    display:   `<ins class="adsbygoogle" style="display:block" data-ad-client="${ADC}" data-ad-slot="7103790230" data-ad-format="auto" data-full-width-responsive="true"></ins>`,
+    inarticle: `<ins class="adsbygoogle" style="display:block;text-align:center" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="${ADC}" data-ad-slot="4230360670"></ins>`,
+    multiplex: `<ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="${ADC}" data-ad-slot="1604197333"></ins>`,
+    infeed:    `<ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w" data-ad-client="${ADC}" data-ad-slot="7866353357"></ins>`
+  }[kind];
+  return `<div class="adslot ad-${kind}">${lbl}${u}</div>`;
+}
+function fillAds(){
+  document.querySelectorAll("ins.adsbygoogle:not([data-adsbygoogle-status])").forEach(() => {
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+  });
+}
+
 function home(){
   const last = store.get("last");
   const all = G.chapters.flatMap(c => c.verses.map((v,i)=>[c,v,i]));
@@ -248,11 +266,13 @@ function home(){
   <div class="tabs" role="tablist" aria-label="${t("chapters")}">${G.chapters.map(c=>`
     <button class="tab${c.n===sel?" on":""}" role="tab" aria-selected="${c.n===sel}" data-ch="${c.n}">${passed(c.n)?'<span class="tick">✓</span>':''}${c.n}<small>${c.verses.filter(v=>v.num!=null).length}</small></button>`).join("")}</div>
   <div id="panel">${panel(sel)}</div>
+  ${adUnit("infeed")}
   <h2 class="sec">${t("votd")}</h2>
   <a class="votd" href="#/v/${vc.n}/${vi}">
     <div class="ref">${vname(vc,vv)}</div>
     <div class="sk">${vv.lines.map(esc).join("<br>")}</div>
     <div class="m">${esc(LANG==="hi"?vv.hi_m:vv.en_m)}</div></a>
+  ${adUnit("infeed")}
   </div>`;
 }
 
@@ -274,8 +294,10 @@ function chapter(n){
     <div><div class="n">${t("chapter").toUpperCase()} ${c.n}</div><h1>${esc(chTitle(c))}</h1><div class="sa">${esc(chSub(c))}</div></div></section>
   <ul class="vlist">${c.verses.map((v,i)=>`
     <li><a href="#/v/${c.n}/${i}"><span class="num">${label(c,v)}</span>
-      <div><div class="l">${esc(v.lines[0])}</div><div class="p">${esc(LANG==="hi"?v.hi_m:v.en_m)}</div></div></a></li>`).join("")}</ul>
-  <div class="row" style="margin-bottom:24px"><a class="btn quizbtn" href="#/q/${c.n}">${quizLabel(c.n)}</a></div>`;
+      <div><div class="l">${esc(v.lines[0])}</div><div class="p">${esc(LANG==="hi"?v.hi_m:v.en_m)}</div></div></a></li>${
+      (i === Math.floor(c.verses.length/2) && c.verses.length > 8) ? `<li class="adli">${adUnit("inarticle")}</li>` : ""}`).join("")}</ul>
+  <div class="row" style="margin-bottom:24px"><a class="btn quizbtn" href="#/q/${c.n}">${quizLabel(c.n)}</a></div>
+  ${adUnit("multiplex")}`;
 }
 
 function verse(n,i){
@@ -377,11 +399,11 @@ function route(){
   else { html = home(); back = false; }
   const isHome = !back;
   document.body.classList.toggle("home", isHome);
-  // one respectful ad at the end of a chapter page and below a quiz - never inside verses or the home page
-  const ad = (p[0]==="c" || p[0]==="q") ? `<div class="adslot"><small>${LANG==="hi"?"विज्ञापन":"ADVERTISEMENT"}</small><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7794689211438242" data-ad-slot="7103790230" data-ad-format="auto" data-full-width-responsive="true"></ins></div>` : "";
+  // quiz page: one display ad below the quiz (chapter and home pages carry their own slots)
+  const ad = p[0]==="q" ? adUnit("display") : "";
   $("#app").innerHTML = html + ad + `<footer>© 2026 JAEC · DAXGames · ${LANG==="hi"?"संस्कृत श्लोक सार्वजनिक धरोहर · अनुवाद व मीडिया मौलिक":"Sanskrit verses public domain · translations &amp; media original"}<br><a href="/about.html" style="color:inherit">${LANG==="hi"?"कॉपीराइट":"About &amp; copyright"}</a> · <a href="/privacy.html" style="color:inherit">${LANG==="hi"?"गोपनीयता":"Privacy"}</a></footer>`;
   $("#ttl").textContent = isHome ? "" : title; $("#back").hidden = !back;
-  if (ad) { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {} }
+  fillAds();
   if (isHome) wireHome();
   if (p[0]==="q") wireQuiz(+p[1]);
   document.title = (back ? title + " – " : "") + "Bhagavad Gita – A Divine Journey";
