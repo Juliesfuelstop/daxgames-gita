@@ -171,6 +171,8 @@ body.home .homebody{padding-top:8px}
 .qz .score p{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.epic img,.epic .rays,.epic .cap,.scrollhint{animation:none}}
 </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7794689211438242" crossorigin="anonymous"></script>
+<style>.adslot{max-width:900px;margin:28px auto 8px;padding:0 12px;text-align:center}.adslot small{display:block;opacity:.45;font-size:11px;letter-spacing:.08em;margin-bottom:4px}</style>
 </head>
 <body>
 <header class="bar"><div class="wrap">
@@ -375,8 +377,11 @@ function route(){
   else { html = home(); back = false; }
   const isHome = !back;
   document.body.classList.toggle("home", isHome);
-  $("#app").innerHTML = html + `<footer>© 2026 JAEC · DAXGames · ${LANG==="hi"?"संस्कृत श्लोक सार्वजनिक धरोहर · अनुवाद व मीडिया मौलिक":"Sanskrit verses public domain · translations &amp; media original"}<br><a href="/about.html" style="color:inherit">${LANG==="hi"?"कॉपीराइट":"About &amp; copyright"}</a> · <a href="/privacy.html" style="color:inherit">${LANG==="hi"?"गोपनीयता":"Privacy"}</a></footer>`;
+  // one respectful ad at the end of a chapter page and below a quiz - never inside verses or the home page
+  const ad = (p[0]==="c" || p[0]==="q") ? `<div class="adslot"><small>${LANG==="hi"?"विज्ञापन":"ADVERTISEMENT"}</small><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7794689211438242" data-ad-slot="7103790230" data-ad-format="auto" data-full-width-responsive="true"></ins></div>` : "";
+  $("#app").innerHTML = html + ad + `<footer>© 2026 JAEC · DAXGames · ${LANG==="hi"?"संस्कृत श्लोक सार्वजनिक धरोहर · अनुवाद व मीडिया मौलिक":"Sanskrit verses public domain · translations &amp; media original"}<br><a href="/about.html" style="color:inherit">${LANG==="hi"?"कॉपीराइट":"About &amp; copyright"}</a> · <a href="/privacy.html" style="color:inherit">${LANG==="hi"?"गोपनीयता":"Privacy"}</a></footer>`;
   $("#ttl").textContent = isHome ? "" : title; $("#back").hidden = !back;
+  if (ad) { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {} }
   if (isHome) wireHome();
   if (p[0]==="q") wireQuiz(+p[1]);
   document.title = (back ? title + " – " : "") + "Bhagavad Gita – A Divine Journey";
